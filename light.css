@@ -1,0 +1,45 @@
+/* White-background theme for the AuraLit project page (video relighting diffusion model paper).
+   Load after v3.css. The hero stays a dark cinematic band (video under light text); everything
+   below it sits on white. Added 2026-12-02 at the user's request. */
+:root {
+  --bg: #ffffff;
+  --bg-2: #f6f4f0;
+  --ink: #1b1815;
+  --ink-2: #4f4942;
+  --ink-3: #8a8279;
+  --line: rgba(27, 24, 21, .13);
+}
+body { background: var(--bg); color: var(--ink); }
+
+/* hero and the un-scrolled nav keep the dark palette: they sit on video */
+.hero, .nav:not(.solid) {
+  --bg: #0c0b0a; --bg-2: #141210; --ink: #ece6dc; --ink-2: #c9c1b5; --ink-3: #8f877b;
+  --line: rgba(236, 230, 220, .16);
+  color: var(--ink);
+}
+.hero { background: #0c0b0a; }
+.hero-vignette { background: radial-gradient(ellipse at 50% 38%, transparent 40%, rgba(0,0,0,.45) 100%),
+  linear-gradient(transparent 40%, rgba(12,11,10,.5) 70%, rgba(12,11,10,.94) 100%); }
+
+/* scrolled nav: white glass */
+.nav.solid { background: rgba(255,255,255,.88); border-bottom-color: var(--line); }
+
+/* accent is set per clip by app.js and is often a pale tone; on white use it for marks, darken it for text */
+.brand i, .tag-r, .bar.ours, .authors sup { color: color-mix(in srgb, var(--accent) 62%, #1b1815); }
+.hero .brand i, .nav:not(.solid) .brand i, .hero .tag-r, .hero-copy h1 i { color: var(--accent); }
+
+/* surfaces that were hard-coded light-on-dark */
+.bar .track { background: rgba(27,24,21,.07); }
+.gl-t:hover { background: rgba(27,24,21,.04); }
+.gl-t.on { background: rgba(27,24,21,.06); }
+.ar-quote { background: rgba(27,24,21,.03); }
+.sk .drop { fill: rgba(27,24,21,.16); }
+.sk .drop.idle { fill: rgba(27,24,21,.06); }
+.pp-loop span { background: var(--bg); }
+@media (max-width: 900px) {
+  .gl-side { background: rgba(255,255,255,.94); }
+}
+.wt, .pp-img, .pp-ref { background-color: #e9e6e1; }
+.th video, .bi-v canvas, .aug-tgt .aug-fx { background: #e9e6e1; }
+.hero .th video { background: #111; }
+.zi-nav button, .zoom-x { color: var(--ink); }

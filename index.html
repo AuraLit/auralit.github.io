@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AuraLit</title>
+<meta name="description" content="AuraLit: a video relighting diffusion model that relights real video footage from a single reference image or a sentence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+<link rel="stylesheet" href="v3.css">
+<link rel="preload" as="image" href="assets/p/shot-20.jpg">
+<script src="i18n.js"></script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="nav">
+  <a class="brand" href="#top">Aura<i>Lit</i></a>
+  <div class="nav-links">
+    <a href="#film" data-zh="宣传片">Film</a>
+    <a href="#aurapipe" data-zh="数据管线">AuraPipe</a>
+    <a href="#arch" data-zh="模型">Model</a>
+    <a href="#gallery" data-zh="效果">Gallery</a>
+  </div>
+  <span class="nav-tag mono" data-zh="预印本">Preprint</span>
+</nav>
+
+<!-- HERO = LIGHT TABLE -->
+<header class="hero" id="top">
+  <div class="viewer hero-viewer" data-viewer="hero">
+    <canvas class="hero-canvas"></canvas>
+    <div class="split-line"><span></span></div>
+    <span class="tag tag-l mono" data-zh="原视频">Original</span>
+    <span class="tag tag-r mono">AuraLit</span>
+  </div>
+  <div class="hero-vignette"></div>
+  <div class="hero-meta mono">
+    <span class="rec"></span>
+    <span data-hero-tc>TC 00:00:00:00</span>
+    <span class="sep">/</span>
+    <span data-hero-id></span>
+    <span class="sep">/</span>
+    <span>1280×720 · 16 FPS</span>
+  </div>
+  <div class="hero-copy">
+    <h1>Aura<i>Lit</i></h1>
+    <p class="tagline" data-zh="一张参考图或一句话，为真实视频重新布光。">Reference-guided relighting for real-world video.</p>
+    <p class="hero-hint mono" data-zh="左右拖动对比原片 · 下方可切换镜头">Drag across the frame to compare · pick a clip below</p>
+  </div>
+  <figure class="ref-card" data-hero-ref>
+    <div class="ref-frame"><img alt="Lighting reference" src="assets/r/shot-20.jpg"><div class="ref-quote"></div></div>
+    <figcaption class="mono"><span data-hero-label></span><b data-hero-credit></b></figcaption>
+  </figure>
+  <div class="strip" data-strip role="listbox" aria-label="Clips"></div>
+</header>
+
+<!-- AUTHORS (aliyun copy only) -->
+<section class="authors" id="authors">
+  <style>
+    .authors { max-width: 1100px; margin: 0 auto; padding: clamp(48px, 8vh, 84px) var(--gutter) 0; text-align: center; }
+    .authors .au-names { font-family: var(--sans); font-size: clamp(15px, 1.6vw, 19px); color: var(--ink); line-height: 1.9; }
+    .authors .au { display: inline-block; margin: 0 .7em; white-space: nowrap; }
+    .authors sup { font-size: .62em; color: var(--accent); margin-left: 1px; }
+    .authors .au-affs { margin-top: 14px; font-size: clamp(12px, 1.2vw, 14px); color: var(--ink-3); line-height: 1.9; }
+    .authors .au-affs span { display: inline-block; margin: 0 .8em; }
+    .authors .au-notes { margin-top: 10px; }
+    .authors .au-notes a { color: inherit; }
+  </style>
+  <div class="au-names">
+      <span class="au">Xiangdong Feng<sup>1,5*</sup></span>
+      <span class="au">Gezhong Pan<sup>1,6*</sup></span>
+      <span class="au">Xinghua Lou<sup>1,6</sup></span>
+      <span class="au">Dave Zhenyu Chen<sup>4</sup></span>
+      <span class="au">Weijia Wu<sup>4</sup></span>
+      <span class="au">Jie Long Lee<sup>4</sup></span>
+      <span class="au">Kehong Gong<sup>3</sup></span>
+      <span class="au">Mingyuan Zhang<sup>4</sup></span>
+      <span class="au">Zhenyu Wu<sup>7</sup></span>
+      <span class="au">Xiaoyu He<sup>4&Dagger;</sup></span>
+      <span class="au">Shaofeng Zhang<sup>6</sup></span>
+      <span class="au">Shuquan Ye<sup>1</sup></span>
+      <span class="au">Zhuotao Tian<sup>1</sup></span>
+      <span class="au">Li Jiang<sup>1,2&dagger;</sup></span>
+  </div>
+  <div class="au-affs">
+      <span><sup>1</sup>Shenzhen Loop Area Institute</span>
+      <span><sup>2</sup>The Chinese University of Hong Kong, Shenzhen</span>
+      <span><sup>3</sup>Huawei Technologies Co., Ltd</span>
+      <span><sup>4</sup>Huawei Noah Research Institute</span>
+      <span><sup>5</sup>Beijing Institute of Technology</span>
+      <span><sup>6</sup>University of Science and Technology of China</span>
+      <span><sup>7</sup>Southeast University</span>
+  </div>
+  <p class="au-notes fine mono"><sup>*</sup>Equal contribution &nbsp;·&nbsp; <sup>&Dagger;</sup>Project lead &nbsp;·&nbsp; <sup>&dagger;</sup>Corresponding author: <a href="mailto:jiangli@cuhk.edu.cn">jiangli@cuhk.edu.cn</a></p>
+</section>
+
+
+<!-- THE FILM -->
+<section class="section film" id="film">
+  <div class="section-head">
+    <p class="kicker mono" data-zh="01 — 宣传片">01 — The film</p>
+    <h2 data-zh="不到两分钟，&lt;i&gt;建议开着声音看。&lt;/i&gt;">Under two minutes. <i>Sound on.</i></h2>
+  </div>
+  <div class="film-frame">
+    <video data-film controls playsinline preload="none" src="assets/film/film_1080p.mp4"></video>
+    <button class="film-cover" data-film-play aria-label="Play the film">
+      <video muted loop playsinline autoplay preload="none" data-film-loop src="assets/film/loop_15s.mp4"></video>
+      <span class="film-play"><i></i></span>
+      <span class="film-meta mono" data-zh="1080p · 108 秒 · 40 MB · 原创配乐">1080p · 108 s · 40 MB · original score</span>
+    </button>
+  </div>
+  <p class="fine mono film-note" data-zh="前半段是效果，后半段讲数据管线、模型结构、双向训练和数据增强。画面来自本页的 720p 结果和 AuraPipe 训练数据，只做了缩放和裁切，没有调色、锐化、插帧或超分。">First the results, then how it is built: data pipeline, model, two-way training, augmentation. Footage is the 720p results and AuraPipe training pairs on this page, rescaled and cropped only: no grading, sharpening, interpolation or upscaling.</p>
+</section>
+
+<!-- AURAPIPE -->
+<section class="section method3" id="aurapipe">
+  <div class="section-head">
+    <p class="kicker mono" data-zh="02 — 数据">02 — Data</p>
+    <h2 data-zh="AuraPipe：没见过的光，&lt;i&gt;也要打得出来。&lt;/i&gt;"><span class="pp-name">AuraPipe:</span> teach a model light <i>it has never been shown.</i></h2>
+  </div>
+  <div class="pp-sub" id="data">
+    <p class="kicker mono" data-zh="AuraPipe 逐段筛选">AuraPipe, clip by clip</p>
+    <h3 data-zh="64.6 万段素材进去，&lt;i&gt;40,928 对数据出来。&lt;/i&gt;">646 thousand in. <i>40,928 out.</i></h3>
+  </div>
+  <div class="sk-scroll"><div class="sk" data-sankey></div></div>
+  <p class="fine mono sk-note" data-zh="各支流宽度按同一线性比例绘制 · ≈ 为估计值 · 灰色支流没有送去生成，不计入淘汰">Widths share one linear scale · ≈ marks estimates · the grey stream was never sent to generation and is not counted as rejected</p>
+  <div class="comp">
+    <div class="comp-head">
+      <p class="kicker mono" data-zh="训练数据从哪来">What it learns from</p>
+      <div class="comp-legend mono"><span class="lg-scene" data-zh="场景">Scene</span><span class="lg-web" data-zh="网络">Web</span><span class="lg-stock" data-zh="图库">Stock</span><span class="lg-film" data-zh="电影">Film</span></div>
+    </div>
+    <div class="comp-bars" data-comp="train"></div>
+    <p class="kicker mono comp-k2" data-zh="AuraBench 测什么 · 500 段">What AuraBench relights · 500 clips</p>
+    <div class="comp-bars" data-comp="bench"></div>
+  </div>
+
+  <p class="wall-hint mono" data-zh="每一格是一对训练数据：鼠标划过看换光后的样子，点击放大。版面每隔一会儿散开，换一批新的；右侧箭头可以回到上一版">Each tile is one training pair: hover to see the relit side, click to open it. Every few seconds the board drifts apart and a new set assembles; the arrows step back and forth</p>
+  <div class="wall-nav mono" data-wall-nav hidden><button type="button" data-wall-prev aria-label="Previous board" data-zh-label="上一版">&#8249;</button><span data-wall-count></span><button type="button" data-wall-next aria-label="Next board" data-zh-label="下一版">&#8250;</button></div>
+  <div class="wall" data-wall aria-label="Training pairs"></div>
+</section>
+
+
+<!-- ARCHITECTURE -->
+<section class="section arch" id="arch">
+  <div class="section-head">
+    <p class="kicker mono" data-zh="03 — 模型结构">03 — Inside the model</p>
+    <h2 data-zh="参考图、目标、源视频，&lt;i&gt;排进同一条序列。&lt;/i&gt;">Reference, target, source: <i>one token sequence.</i></h2>
+  </div>
+  <div class="ar-grid">
+    <div class="ar-diagram" data-arch>
+      <div class="ar-row" style="--c: var(--ar-ref)">
+        <div class="ar-in"><div class="ar-img" data-ar-ref></div><span class="mono" data-zh="参考图 I<sub>t</sub>">Reference I<sub>t</sub></span></div>
+        <div class="ar-op mono">VAE → P</div>
+        <div class="ar-tok"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="ar-row" style="--c: var(--ar-tgt)">
+        <div class="ar-in"><div class="ar-img ar-noise" data-ar-tgt></div><span class="mono" data-zh="加噪目标 z<sub>σ</sub>">Noisy target z<sub>σ</sub></span></div>
+        <div class="ar-op mono">VAE → P</div>
+        <div class="ar-tok"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="ar-row" style="--c: var(--ar-src)">
+        <div class="ar-in"><div class="ar-img" data-ar-src></div><span class="mono" data-zh="源视频 V<sub>s</sub> · ½ 分辨率">Source V<sub>s</sub> · ½ res</span></div>
+        <div class="ar-op mono">VAE → P<sub>s</sub></div>
+        <div class="ar-tok"><i></i><i></i><i></i></div>
+      </div>
+      <div class="ar-dit">
+        <span class="ar-dit-name">Aura<i>Lit</i></span>
+        <span class="mono" data-zh="Wan2.2 视频 DiT · 联合自注意力">Wan2.2 video DiT · joint self-attention</span>
+      </div>
+      <div class="ar-text">
+        <span class="ar-quote" data-zh="“红色主光，冷色暮光”">“red key light, cool twilight”</span>
+        <span class="mono" data-zh="文本编码器（冻结）→ 交叉注意力">text encoder (frozen) → cross-attention</span>
+      </div>
+      <div class="ar-out">
+        <div class="ar-img" data-ar-out></div>
+        <span class="mono" data-zh="重光照结果 · 只在目标 token 上预测速度">Relit · velocity on target tokens only</span>
+      </div>
+    </div>
+    <div class="ar-notes">
+      <article><p class="mono step-n" data-zh="视觉 token">Visual tokens</p><p data-zh="参考图、加噪目标和源视频各自切块，沿 token 维首尾相接。源视频给内容，参考图给光，两者在自注意力里融到一起。">Reference, noisy target and source are patchified and concatenated along the token axis. Self-attention fuses the source's content with the reference's light.</p></article>
+      <article><p class="mono step-n" data-zh="源视频只用一半分辨率">Source at half resolution</p><p data-zh="源视频走一份可训练的 patch 嵌入副本，分辨率减半：保留结构绰绰有余，计算量却比再塞一段全分辨率视频小得多。">The source goes through a trainable copy of the patch embedder at half resolution: enough for structure, cheaper than a second full video.</p></article>
+      <article><p class="mono step-n" data-zh="只给一句话也行">Words still work</p><p data-zh="文字经交叉注意力进入模型，所以同一个模型既能看参考图，也能读描述，两者也可以一起给。视频 DiT 整体微调，VAE 和文本编码器保持冻结。">Text enters by cross-attention, so one model takes a reference image, a sentence, or both. The full transformer is fine-tuned; VAE and text encoder stay frozen.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section gallery" id="gallery">
+  <div class="section-head">
+    <p class="kicker mono" data-zh="05 — 效果">05 — Gallery</p>
+    <h2 data-zh="按光怎么变，&lt;i&gt;分专题来看。&lt;/i&gt;">Sorted by <i>what the light does.</i></h2>
+    <p class="sub" data-zh="以下均为 AuraLit-14B 的 720p 结果，按专题归类。鼠标在画面上移动可以擦回原片，角落里是这次用的参考图或文字描述。">AuraLit-14B results at 720p, grouped by theme. Hover a result to wipe back to the original; the corner shows the reference image or the prompt.</p>
+  </div>
+  <div class="gl">
+    <aside class="gl-side" data-pk-topics></aside>
+    <div class="gl-main">
+      <h3 class="gl-title" data-pk-title></h3>
+      <p class="pk-note" data-pk-note></p>
+      <div class="chips pk-subs mono" data-pk-subs></div>
+      <div class="pk-body" data-pk-body></div>
+      <div class="pk-more"><button class="btn ghost" data-pk-more></button></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="bib">
+    <div class="bib-head"><p class="kicker mono">BibTeX</p><button class="btn ghost sm" data-copy data-zh="复制">Copy</button></div>
+<pre class="mono" data-bib>@article{feng2026auralit,
+  title   = {AuraLit: Reference-Guided Real-World Video Relighting},
+  author  = {Xiangdong Feng and Gezhong Pan and Xinghua Lou and Dave Zhenyu Chen and Weijia Wu and Jie Long Lee and Kehong Gong and Mingyuan Zhang and Zhenyu Wu and Xiaoyu He and Shaofeng Zhang and Shuquan Ye and Zhuotao Tian and Li Jiang},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+  </div>
+  <p class="fine mono" data-zh="电影片段版权归原片方">Film clips © their owners</p>
+</footer>
+
+<div class="zoom" data-zoom hidden>
+  <div class="zoom-bg" data-zoom-close></div>
+  <div class="zoom-card" data-zoom-card>
+    <div class="viewer zoom-viewer" data-viewer="zoom"><canvas></canvas><div class="split-line"><span></span></div><span class="tag tag-l mono" data-zh="真实">Real</span><span class="tag tag-r mono" data-zh="重光照">Relit</span></div>
+    <div class="zoom-info" data-zoom-info></div>
+    <button class="zoom-x mono" data-zoom-close aria-label="Close">×</button>
+  </div>
+</div>
+
+<script>applyLang();</script>
+<script src="assets/data.js"></script>
+<script src="assets/nice.js"></script>
+<script src="assets/pairs.js"></script>
+<script src="app.js"></script>
+<script src="extra.js"></script>
+</body>
+</html>
