@@ -171,9 +171,15 @@
       strip.appendChild(b);
       return b;
     });
-    // the thumbnails are the original clips; start them once the page is up
-    const startThumbs = () => thumbs.forEach(b => { const v = $('video', b); if (!v.src) { v.src = v.dataset.src; } v.play().catch(() => {}); });
-    if (document.readyState === 'complete') setTimeout(startThumbs, 300); else addEventListener('load', () => setTimeout(startThumbs, 300));
+    const visibleThumbs = new IntersectionObserver(entries => {
+      for (const { target: video, isIntersecting } of entries) {
+        if (isIntersecting) {
+          if (!video.src) video.src = video.dataset.src;
+          video.play().catch(() => {});
+        } else video.pause();
+      }
+    });
+    thumbs.forEach(b => visibleThumbs.observe($('video', b)));
 
     function show(i) {
       idx = (i + list.length) % list.length;

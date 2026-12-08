@@ -6,7 +6,7 @@
   --bg-2: #f6f4f0;
   --ink: #1b1815;
   --ink-2: #4f4942;
-  --ink-3: #8a8279;
+  --ink-3: #6d655d;
   --line: rgba(27, 24, 21, .13);
 }
 body { background: var(--bg); color: var(--ink); }

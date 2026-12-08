@@ -179,13 +179,44 @@
     const PER = 24, PERG = 5, CAP = 3;
     const side = $('[data-pk-topics]'), title = $('[data-pk-title]'), subs = $('[data-pk-subs]'), body = $('[data-pk-body]'), more = $('[data-pk-more]');
 
+    // These short clips fit in one response. Load only visible results; keep the
+    // poster on screen while the bytes arrive or autoplay awaits a user gesture.
+    const loads = new WeakMap();
+    function loadClip(v) {
+      if (loads.has(v)) return loads.get(v);
+      const ready = (async () => {
+        if (location.protocol !== 'file:') {
+          try {
+            const response = await fetch(v.dataset.src);
+            if (!response.ok) throw new Error(String(response.status));
+            const blob = await response.blob();
+            if (v.isConnected) v.src = URL.createObjectURL(blob);
+            return;
+          } catch { /* Let the media element retry with its native loader. */ }
+        }
+        if (v.isConnected) v.src = v.dataset.src;
+      })();
+      loads.set(v, ready);
+      return ready;
+    }
+    const visible = new WeakSet();
     const vio = new IntersectionObserver((es) => {
       for (const e of es) {
         const v = e.target;
-        if (e.isIntersecting) { if (!v.getAttribute('src')) v.src = v.dataset.src; v.play().catch(() => {}); }
-        else v.pause();
+        if (e.isIntersecting) {
+          visible.add(v);
+          loadClip(v).then(() => {
+            if (!v.isConnected || !visible.has(v)) return;
+            v.play().catch(error => {
+              if (error.name !== 'AbortError' && visible.has(v)) v.controls = true;
+            });
+          });
+        } else {
+          visible.delete(v);
+          v.pause();
+        }
       }
-    }, { rootMargin: '200px' });
+    });
 
     const GEN = { 'Stock footage': ['Stock footage', '图库素材'], 'Benchmark clip': ['Benchmark clip', '测试集片段'], 'Real footage': ['Real footage', '实拍素材'], 'Synthetic clip': ['Synthetic clip', '合成片段'] };
     const film = (c) => (GEN[c.f] ? T(GEN[c.f][0], GEN[c.f][1]) : c.f) + (c.y ? ` (${c.y})` : '');
@@ -201,7 +232,7 @@
       const fig = document.createElement('figure');
       fig.className = 'pk-tile';
       const meta = opt.meta != null ? opt.meta : (c.m === 't' ? T('text prompt', '文字描述') : T('reference image', '参考图'));
-      fig.innerHTML = `<div class="pk-v"><video class="pk-o" muted loop playsinline preload="none" data-src="assets/nc/${c.t}_o.mp4"></video>` +
+      fig.innerHTML = `<div class="pk-v"><video class="pk-o" muted loop playsinline preload="none" poster="assets/nc/posters/${c.t}_o.jpg" data-src="assets/nc/${c.t}_o.mp4"></video>` +
         `<video class="pk-s" muted loop playsinline preload="none" data-src="assets/nc/${c.t}_s.mp4"></video>` +
         `<div class="pk-line"></div><span class="tag tag-l mono">${ORIG}</span><span class="tag tag-r mono">AuraLit</span>${opt.noCond ? '' : condHTML(c)}</div>` +
         `<figcaption class="mono"><b>${opt.title != null ? opt.title : film(c)}</b><span>${meta}</span></figcaption>`;
@@ -210,23 +241,27 @@
       let on = false;
       const sync = () => { if (Math.abs(s.currentTime - o.currentTime) > 0.08) s.currentTime = o.currentTime; };
       const enter = () => {
-        if (on) return; on = true; box.classList.add('wipe');
-        if (!s.getAttribute('src')) s.src = s.dataset.src;
-        sync(); s.play().catch(() => {});
+        if (on) return; on = true;
+        if (!s.poster) s.poster = `assets/nc/posters/${c.t}_s.jpg`;
+        box.classList.add('wipe');
+        loadClip(s).then(() => {
+          if (!on || !s.isConnected) return;
+          sync(); s.play().catch(() => {});
+        });
       };
       const leave = () => { on = false; box.classList.remove('wipe'); box.style.setProperty('--x', '0%'); s.pause(); };
       const at = (e) => { const r = box.getBoundingClientRect(); return Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)); };
-      box.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; enter(); box.style.setProperty('--x', at(e) + '%'); });
+      box.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' || o.controls) return; enter(); box.style.setProperty('--x', at(e) + '%'); });
       box.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') leave(); });
-      box.addEventListener('click', (e) => { if (e.pointerType === 'mouse') return; if (on) leave(); else { enter(); box.style.setProperty('--x', '50%'); } });
+      box.addEventListener('click', (e) => { if (e.pointerType === 'mouse' || o.controls) return; if (on) leave(); else { enter(); box.style.setProperty('--x', '50%'); } });
       o.addEventListener('seeked', sync);
-      o.addEventListener('play', () => { if (on) sync(); });
+      o.addEventListener('playing', () => { o.controls = false; if (on) sync(); });
       return fig;
     }
     function srcCell(c) {
       const fig = document.createElement('figure');
       fig.className = 'pk-tile pk-head';
-      fig.innerHTML = `<div class="pk-v plain"><video class="pk-o" muted loop playsinline preload="none" data-src="assets/nc/${c.t}_s.mp4"></video>` +
+      fig.innerHTML = `<div class="pk-v plain"><video class="pk-o" muted loop playsinline preload="none" poster="assets/nc/posters/${c.t}_s.jpg" data-src="assets/nc/${c.t}_s.mp4"></video>` +
         `<span class="tag tag-l mono on">${ORIG}</span></div><figcaption class="mono"><b>${film(c)}</b><span>${T('source', '源视频')}</span></figcaption>`;
       vio.observe($('video', fig));
       return fig;
@@ -251,7 +286,11 @@
 
     let cur = TOPICS[0], curSub = '', items = [], shown = 0;
     function clear() {
-      $$('video', body).forEach(v => { vio.unobserve(v); v.pause(); v.removeAttribute('src'); v.load(); });
+      $$('video', body).forEach(v => {
+        vio.unobserve(v); visible.delete(v); v.pause();
+        if (v.src.startsWith('blob:')) URL.revokeObjectURL(v.src);
+        v.removeAttribute('src'); v.load();
+      });
       body.innerHTML = ''; shown = 0;
     }
     function renderMore() {
