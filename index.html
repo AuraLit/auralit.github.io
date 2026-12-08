@@ -7,7 +7,7 @@
 <meta name="description" content="AuraLit: a video relighting diffusion model that relights real video footage from a single reference image or a sentence.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=Noto+Serif+SC:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="extra.css">
 <link rel="stylesheet" href="v3.css">
@@ -48,7 +48,6 @@
   <div class="hero-copy">
     <h1>Aura<i>Lit</i></h1>
     <p class="tagline" data-zh="一张参考图或一句话，为真实视频重新布光。">Reference-guided relighting for real-world video.</p>
-    <p class="hero-hint mono" data-zh="左右拖动对比原片 · 下方可切换镜头">Drag across the frame to compare · pick a clip below</p>
   </div>
   <figure class="ref-card" data-hero-ref>
     <div class="ref-frame"><img alt="Lighting reference" src="assets/r/shot-20.jpg"><div class="ref-quote"></div></div>
@@ -112,7 +111,6 @@
       <span class="film-meta mono" data-zh="1080p · 108 秒 · 40 MB · 原创配乐">1080p · 108 s · 40 MB · original score</span>
     </button>
   </div>
-  <p class="fine mono film-note" data-zh="前半段是效果，后半段讲数据管线、模型结构、双向训练和数据增强。画面来自本页的 720p 结果和 AuraPipe 训练数据，只做了缩放和裁切，没有调色、锐化、插帧或超分。">First the results, then how it is built: data pipeline, model, two-way training, augmentation. Footage is the 720p results and AuraPipe training pairs on this page, rescaled and cropped only: no grading, sharpening, interpolation or upscaling.</p>
 </section>
 
 <!-- AURAPIPE -->
@@ -126,7 +124,6 @@
     <h3 data-zh="64.6 万段素材进去，&lt;i&gt;40,928 对数据出来。&lt;/i&gt;">646 thousand in. <i>40,928 out.</i></h3>
   </div>
   <div class="sk-scroll"><div class="sk" data-sankey></div></div>
-  <p class="fine mono sk-note" data-zh="各支流宽度按同一线性比例绘制 · ≈ 为估计值 · 灰色支流没有送去生成，不计入淘汰">Widths share one linear scale · ≈ marks estimates · the grey stream was never sent to generation and is not counted as rejected</p>
   <div class="comp">
     <div class="comp-head">
       <p class="kicker mono" data-zh="训练数据从哪来">What it learns from</p>
@@ -137,7 +134,6 @@
     <div class="comp-bars" data-comp="bench"></div>
   </div>
 
-  <p class="wall-hint mono" data-zh="每一格是一对训练数据：鼠标划过看换光后的样子，点击放大。版面每隔一会儿散开，换一批新的；右侧箭头可以回到上一版">Each tile is one training pair: hover to see the relit side, click to open it. Every few seconds the board drifts apart and a new set assembles; the arrows step back and forth</p>
   <div class="wall-nav mono" data-wall-nav hidden><button type="button" data-wall-prev aria-label="Previous board" data-zh-label="上一版">&#8249;</button><span data-wall-count></span><button type="button" data-wall-next aria-label="Next board" data-zh-label="下一版">&#8250;</button></div>
   <div class="wall" data-wall aria-label="Training pairs"></div>
 </section>
@@ -192,13 +188,11 @@
   <div class="section-head">
     <p class="kicker mono" data-zh="05 — 效果">05 — Gallery</p>
     <h2 data-zh="按光怎么变，&lt;i&gt;分专题来看。&lt;/i&gt;">Sorted by <i>what the light does.</i></h2>
-    <p class="sub" data-zh="以下均为 AuraLit-14B 的 720p 结果，按专题归类。鼠标在画面上移动可以擦回原片，角落里是这次用的参考图或文字描述。">AuraLit-14B results at 720p, grouped by theme. Hover a result to wipe back to the original; the corner shows the reference image or the prompt.</p>
   </div>
   <div class="gl">
     <aside class="gl-side" data-pk-topics></aside>
     <div class="gl-main">
       <h3 class="gl-title" data-pk-title></h3>
-      <p class="pk-note" data-pk-note></p>
       <div class="chips pk-subs mono" data-pk-subs></div>
       <div class="pk-body" data-pk-body></div>
       <div class="pk-more"><button class="btn ghost" data-pk-more></button></div>

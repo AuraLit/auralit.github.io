@@ -274,7 +274,6 @@
       info.innerHTML = `<div class="zi-refs"><figure><img alt="" src="assets/dp/${p.t}_io.jpg"><figcaption class="mono">${T('Reference · real side', '参考图 · 真实一侧')} <i>I<sub>s</sub></i></figcaption></figure>` +
         `<figure class="on"><img alt="" src="assets/dp/${p.t}_ir.jpg"><figcaption class="mono">${T('Reference · relit side', '参考图 · 重光照一侧')} <i>I<sub>t</sub></i></figcaption></figure></div>` +
         `<div class="zi-cap"><p class="mono zi-h"><span></span><span>${T('Real', '真实')}</span><span>${T('Relit', '重光照')}</span></p>${capTable(p)}` +
-        `<p class="zi-note">${T('One training pair: the real clip and its relit twin, each with its own reference image and lighting description. Drag across the video to compare.', '一对训练数据：一段真实视频和它换光后的版本，两侧各带一张参考图和一段光照描述。左右拖动可对比。')}</p>` +
         `<div class="zi-nav mono"><button data-zp>←</button><button data-zn>→</button></div></div>`;
       $('[data-zp]', info).onclick = () => fill(k - 1);
       $('[data-zn]', info).onclick = () => fill(k + 1);

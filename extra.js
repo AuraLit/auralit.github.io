@@ -163,21 +163,21 @@
       all: '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
     };
     const TOPICS = [
-      { k: 'bysrc', name: T('One clip, many lights', '一片多光'), kind: 'bysrc', note: T('The same source clip relit under different lights. Each row starts with the original.', '同一段源视频，换上不同的光。每行第一格是原片。') },
-      { k: 'matrix', name: T('One light, many clips', '一光多片'), kind: 'matrix', note: T('One condition applied to unrelated clips. Each row starts with the shared light.', '同一种光，用在毫不相干的几段视频上。每行第一格是这道共用的光。') },
-      { k: 'direction', name: T('Light direction', '光的方向'), kind: 'flat', note: T('Hard-lit sources moved to a light from another direction; shadows have to move with it.', '原片是硬光，把光挪到另一个方向，影子也得跟着走。') },
-      { k: 'hardness', name: T('Hard ↔ soft', '软光 ↔ 硬光'), kind: 'flat', subs: { s2h: T('Soft → hard', '柔 → 硬'), h2s: T('Hard → soft', '硬 → 柔') }, note: T('Soft sources given a hard key, and hard sources softened.', '柔光画面打上硬光，硬光画面变得柔和。') },
-      { k: 'dyn', name: T('Moving lights', '移动光源'), kind: 'flat', subs: { yes: T('Scene follows the light', '场景随光变化'), move: T('Light moves, scene steady', '光在动，场景稳定'), weak: T('Small / flicker', '小光源 / 闪烁') }, note: T('A light source is in frame and moves.', '光源就在画面里，而且在动。') },
-      { k: 'person', name: T('People', '人物'), kind: 'flat', subs: { face: T('Close-up', '特写'), body: T('Half / full body', '半身 / 全身') }, note: T('A person is the subject: faces, skin and hair under the new light.', '以人为主角：看新光下的脸、皮肤和头发。') },
-      { k: 'daynight', name: T('Day ↔ night', '昼夜互换'), kind: 'flat', subs: { d2n: T('Day → night', '日 → 夜'), n2d: T('Night → day', '夜 → 日') }, note: T('Day or dusk exteriors taken to night, and night scenes taken to day.', '白天、黄昏的外景变成夜晚，夜景变成白天。') },
-      { k: 'night', name: T('Night exteriors', '夜景'), kind: 'flat', subs: { n2n: T('Night → another night', '夜 → 另一种夜'), n2x: T('Night → other light', '夜 → 其他光') }, note: T('Street lamps, neon, moonlight and headlights, replaced.', '路灯、霓虹、月光、车灯，统统换掉。') },
-      { k: 'optics', name: T('Optics', '光学现象'), kind: 'flat', subs: { hair: T('Hair rim light', '发丝轮廓光'), rim: T('Rim & silhouette', '轮廓光与剪影'), rays: T('Beams & flares', '光束与眩光'), mirror: T('Reflections & caustics', '反射与焦散'), dappled: T('Dappled light', '斑驳光影') }, note: T('Rim light through hair, silhouettes, beams, flares, reflections and dappled shade.', '穿过发丝的轮廓光、剪影、光束、眩光、反射，还有树叶间漏下的光斑。') },
-      { k: 'material', name: T('Materials', '材质'), kind: 'flat', subs: { glass_metal: T('Glass & metal', '玻璃与金属'), water: T('Water & rain', '水与雨'), smoke_fire: T('Smoke & fire', '烟与火'), fabric_skin: T('Fabric & skin', '布料与皮肤'), hair_fur: T('Hair & fur', '毛发'), nature: T('Foliage, snow & ice', '植物与冰雪') }, note: T('Surfaces that react to light in their own way.', '每种材质对光的反应都不一样。') },
-      { k: 'scene', name: T('Scenes', '场景'), kind: 'flat', subs: { day: T('Day exterior', '白天外景'), dusk: T('Dusk / blue hour', '黄昏 / 蓝调时刻'), night: T('Night exterior', '夜晚外景'), interior: T('Interior', '室内'), unclear: T('Unclear time', '时段不明') }, note: T('No single subject: landscapes, streets, buildings and empty rooms.', '没有特定主体：风景、街道、建筑、空房间。') },
-      { k: 'all', name: T('Everything', '全部'), kind: 'flat', note: T('All themes in one grid.', '所有专题放在一起看。') },
+      { k: 'bysrc', name: T('One clip, many lights', '一片多光'), kind: 'bysrc' },
+      { k: 'matrix', name: T('One light, many clips', '一光多片'), kind: 'matrix' },
+      { k: 'direction', name: T('Light direction', '光的方向'), kind: 'flat' },
+      { k: 'hardness', name: T('Hard ↔ soft', '软光 ↔ 硬光'), kind: 'flat', subs: { s2h: T('Soft → hard', '柔 → 硬'), h2s: T('Hard → soft', '硬 → 柔') } },
+      { k: 'dyn', name: T('Moving lights', '移动光源'), kind: 'flat', subs: { yes: T('Scene follows the light', '场景随光变化'), move: T('Light moves, scene steady', '光在动，场景稳定'), weak: T('Small / flicker', '小光源 / 闪烁') } },
+      { k: 'person', name: T('People', '人物'), kind: 'flat', subs: { face: T('Close-up', '特写'), body: T('Half / full body', '半身 / 全身') } },
+      { k: 'daynight', name: T('Day ↔ night', '昼夜互换'), kind: 'flat', subs: { d2n: T('Day → night', '日 → 夜'), n2d: T('Night → day', '夜 → 日') } },
+      { k: 'night', name: T('Night exteriors', '夜景'), kind: 'flat', subs: { n2n: T('Night → another night', '夜 → 另一种夜'), n2x: T('Night → other light', '夜 → 其他光') } },
+      { k: 'optics', name: T('Optics', '光学现象'), kind: 'flat', subs: { hair: T('Hair rim light', '发丝轮廓光'), rim: T('Rim & silhouette', '轮廓光与剪影'), rays: T('Beams & flares', '光束与眩光'), mirror: T('Reflections & caustics', '反射与焦散'), dappled: T('Dappled light', '斑驳光影') } },
+      { k: 'material', name: T('Materials', '材质'), kind: 'flat', subs: { glass_metal: T('Glass & metal', '玻璃与金属'), water: T('Water & rain', '水与雨'), smoke_fire: T('Smoke & fire', '烟与火'), fabric_skin: T('Fabric & skin', '布料与皮肤'), hair_fur: T('Hair & fur', '毛发'), nature: T('Foliage, snow & ice', '植物与冰雪') } },
+      { k: 'scene', name: T('Scenes', '场景'), kind: 'flat', subs: { day: T('Day exterior', '白天外景'), dusk: T('Dusk / blue hour', '黄昏 / 蓝调时刻'), night: T('Night exterior', '夜晚外景'), interior: T('Interior', '室内'), unclear: T('Unclear time', '时段不明') } },
+      { k: 'all', name: T('Everything', '全部'), kind: 'flat' },
     ];
     const PER = 24, PERG = 5, CAP = 3;
-    const side = $('[data-pk-topics]'), title = $('[data-pk-title]'), subs = $('[data-pk-subs]'), note = $('[data-pk-note]'), body = $('[data-pk-body]'), more = $('[data-pk-more]');
+    const side = $('[data-pk-topics]'), title = $('[data-pk-title]'), subs = $('[data-pk-subs]'), body = $('[data-pk-body]'), more = $('[data-pk-more]');
 
     const vio = new IntersectionObserver((es) => {
       for (const e of es) {
@@ -290,7 +290,6 @@
       if (cur.kind === 'flat') items = capScene(N.filter(c => cur.k === 'all' || (cur.k in c.tp && (!curSub || c.tp[cur.k] === curSub))));
       else items = G[cur.kind];
       title.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${I[cur.k]}</svg>${cur.name}`;
-      note.textContent = cur.note;
       renderMore();
     }
     function buildSubs() {
