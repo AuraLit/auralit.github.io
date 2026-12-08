@@ -127,7 +127,7 @@ html.noscroll { overflow: hidden; }
 .aug-tgt video { position: absolute; top: 0; left: -100%; width: 200%; height: 100%; object-fit: cover; }
 .aug-arrow { justify-self: center; width: 18px; height: 18px; border: solid var(--ink-3); border-width: 1px 1px 0 0; transform: rotate(45deg); margin-bottom: 18px; }
 .aug-txt { grid-column: 1 / -1; margin: 0; color: var(--ink-2); text-transform: none; font-size: 12px; }
-.aug-txt span { color: var(--ink-3); text-transform: uppercase; margin-right: 8px; font-size: 9.5px; }
+.aug-txt span { color: var(--ink-3); margin-right: 8px; font-size: 9.5px; }
 .aug-txt s { color: var(--ink-3); margin-right: 6px; }
 .aug-txt s:empty { display: none; margin: 0; }
 .aug-txt b { font-weight: 500; color: var(--ink); transition: color .4s; }

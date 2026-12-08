@@ -184,7 +184,7 @@
       if (isText(s)) $('.ref-quote', card).textContent = quote(s); else $('img', card).src = `assets/r/${s.id}.jpg`;
       $('[data-hero-label]').textContent = isText(s) ? T('Text prompt', '文字描述') : T('Light reference', '光照参考图');
       $('[data-hero-credit]').textContent = isText(s) ? T('the only condition', '只靠这一句话') : refName(s);
-      $('[data-hero-id]').textContent = filmLabel(s).toUpperCase();
+      $('[data-hero-id]').textContent = filmLabel(s);
       thumbs.forEach((b, j) => { b.classList.toggle('on', j === idx); b.setAttribute('aria-selected', j === idx); });
       const th = thumbs[idx];
       strip.scrollTo({ left: th.offsetLeft - strip.clientWidth / 2 + th.clientWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
@@ -216,7 +216,7 @@
       if (!pair.user && !reduce) pair.setSplit(0.5 + 0.4 * Math.sin((now - t0) / 1500 + Math.PI / 2));
       if (pair.ready) {
         const f = Math.floor(pair.video.currentTime * FPS);
-        tc.textContent = `TC 00:00:${String(Math.floor(f / FPS)).padStart(2, '0')}:${String(f % FPS).padStart(2, '0')}`;
+        tc.textContent = `Timecode 00:00:${String(Math.floor(f / FPS)).padStart(2, '0')}:${String(f % FPS).padStart(2, '0')}`;
       }
       const th = thumbs[idx];
       if (th) th.style.setProperty('--p', Math.min(1, (now - t0) / DWELL));

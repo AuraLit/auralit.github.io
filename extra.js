@@ -81,8 +81,8 @@
     });
     ST.forEach(([name, , label], i) => {
       const gg = mk('g', { class: i === ST.length - 1 ? 'st-rel' : '' });
-      const words = name.toUpperCase().split(' ');
-      const lines = !ZH && words.length > 1 && name.length > 10 ? [words.slice(0, -1).join(' '), words.at(-1)] : [name.toUpperCase()];
+      const words = name.split(' ');
+      const lines = !ZH && words.length > 1 && name.length > 10 ? [words.slice(0, -1).join(' '), words.at(-1)] : [name];
       lines.forEach((ln, k) => { const t = mk('text', { x: xs[i], y: 26 + k * 14 + (lines.length === 1 ? 7 : 0), 'text-anchor': 'middle', class: 'st-name' }, gg); t.textContent = ln; });
       const n = mk('text', { x: xs[i], y: 86, 'text-anchor': 'middle', class: 'st-num' }, gg); n.textContent = label;
       mk('line', { x1: xs[i], x2: xs[i], y1: 98, y2: Y0 + 6, class: 'tick' }, gg);
